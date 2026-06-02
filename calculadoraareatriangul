@@ -1,0 +1,75 @@
+package calculadoraareatriangulo;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class CalculadoraAreaTriangulo extends JFrame {
+
+    private JTextField baseField, alturaField;
+    private JLabel resultadoLabel;
+
+    public CalculadoraAreaTriangulo() {
+
+        setTitle("Calculadora de Área de Triángulo");
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(400, 200);
+        setLocationRelativeTo(null);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(4, 2));
+
+        JLabel lblBase = new JLabel("Base:");
+        baseField = new JTextField();
+
+        JLabel lblAltura = new JLabel("Altura:");
+        alturaField = new JTextField();
+
+        JButton calcularButton = new JButton("Calcular");
+
+        calcularButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                calcularAreaTriangulo();
+            }
+        });
+
+        resultadoLabel = new JLabel("");
+
+        panel.add(lblBase);
+        panel.add(baseField);
+        panel.add(lblAltura);
+        panel.add(alturaField);
+        panel.add(new JLabel(""));
+        panel.add(calcularButton);
+        panel.add(new JLabel("Resultado:"));
+        panel.add(resultadoLabel);
+
+        add(panel);
+    }
+
+    private void calcularAreaTriangulo() {
+        try {
+            double base = Double.parseDouble(baseField.getText());
+            double altura = Double.parseDouble(alturaField.getText());
+
+            double area = (base * altura) / 2;
+
+            resultadoLabel.setText("Área del triángulo: " + area);
+
+        } catch (NumberFormatException ex) {
+            resultadoLabel.setText("Error: Ingresa valores numéricos válidos.");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                new CalculadoraAreaTriangulo().setVisible(true);
+            }
+        });
+    }
+}
